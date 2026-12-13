@@ -11,6 +11,10 @@
   352bef2a23c89e823f24051b5934cdcb); the release disc is byte-identical to the reviewed test_j.bin.
 - README.md + screenshots/ (title, story, countdown, radio, pause menu, items, map); git initialised (main,
   user shadwolf-labs), same ignore list as Gatchaman (no disc, work, captures, out, xlsx, patch).
+- Delta Patcher 3.1.6 (D:\Claude\Delta Patcher), driven on the hidden desktop, applied the patch to a copy of
+  the Redump .bin: "Patch successfully applied!", result identical to the release disc (CRC32 8EA2B619, MD5
+  352bef2a23c89e823f24051b5934cdcb). Learned: its "Notice" box is a child of the main window, which
+  deltapatcher_test.ps1 does not look for (it waits out its timeout): read the copy's checksum instead.
 
 ## 2026-12-12 - project set up, disc surveyed
 
