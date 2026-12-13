@@ -1,0 +1,7 @@
+{
+  "_about": "Shop header (FUN_0014cc70): place name = up to 4 cells of 36x34 px from SHOP.CAT #0 (Parking Areas, shops 0-14) or #1 (Service Areas, shops 15-20), then the label. tools/pictures.py shopnames() redraws the cells with slices of these names and rewrites the tables $314818 / $314870 / $3149C0.",
+  "PA": ["Kohoku", "Nakai", "Ayuzawa", "Komakado", "Ashitaka", "Yui", "Nihondaira", "Nihonzaka", "Ogasa",
+         "Enshu-Toyoda", "Mikatahara", "Shinshiro", "Akatsuka", "Miai", "Togo"],
+  "SA": ["Ebina", "Ashigara", "Fujikawa", "Makinohara", "Hamanako", "Kamigo"],
+  "label": {"PA": "Parking Area", "SA": "Service Area"}
+}

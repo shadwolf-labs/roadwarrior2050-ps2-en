@@ -1,0 +1,398 @@
+# English for the program's strings (tools/progtext.py). RAM address <TAB> English <TAB> note.
+# "\n" = new line. Lines beginning with "#PF" are drawn with the shop's picture font (EFFECT/SHOP.CAT #7):
+# not applied until that font has Latin letters (see docs/progress.md).
+#
+# --- Gang network chatter (top-left radio text during driving)
+22FD48	He shook us off!
+22FD58	Lost sight of him!
+22FD68	He got away!
+22FD78	He gave us the slip!
+22FD88	Found him!
+22FD98	Spotted him!
+22FDA8	He broke through the gate!
+22FDC0	We've got him boxed in!
+22FDD8	Report in the second you see him!
+22FDF0	After him, now!
+22FE08	Ambush him up ahead!
+22FE20	Send backup from behind!
+22FE38	Send reinforcements!
+22FE48	Everybody, regroup!
+22FE58	Let's crush him right here!
+22FE70	Grab the cure!
+22FE80	Snatch that cure!
+22FE98	Kill him, no matter what!
+22FEA8	Make him suffer!
+22FEC0	Don't let him get away!
+22FED8	Get him!
+22FF98	Gang Network
+22FFB0	Radio Broadcast
+# --- Police radio
+22FFC0	He broke through a small checkpoint!
+22FFD8	He broke through a mid checkpoint!
+22FFF0	He broke through a large checkpoint!
+230008	He broke through the final checkpoint!
+230020	Need backup, urgent!
+230030	Requesting backup!
+230048	Need reinforcements!
+230058	Send reinforcements at once!
+230070	Fugitive sighted!
+230088	We've lost the fugitive.
+2300A0	No sign of the fugitive.
+2300B8	The fugitive is fleeing by car.
+2300D8	The fugitive is fleeing on foot.
+2300F8	Proceed to the scene!
+230108	Need information.
+230118	All units, to the scene!
+230130	All units, begin the search!
+230148	Watch for the fleeing vehicle!
+230160	Look out for the fleeing vehicle!
+230178	Watch for a suspicious vehicle!
+230190	Look out for a suspicious vehicle!
+2301A8	It's a kei car!
+2301C0	It's a luxury car!
+2301D0	It's a coupe!
+2301E0	It's a sedan!
+2301F0	It's a trailer!
+230208	It's a sports car!
+230220	It's a station wagon!
+230240	It's a wagon!
+230250	It's an SUV!
+230260	It's a bus!
+230270	It's a mini truck!
+230288	It's a truck!
+2302A0	Color: white!
+2302B0	Color: black!
+2302C0	Color: silver!
+2302D0	Color: gold!
+2302E0	Color: red!
+2302F0	Color: blue!
+230300	Color: green!
+230310	Color: yellow!
+230320	Color: orange!
+# --- Radio news
+230408	A carjacking is in progress on
+230430	the Tomei Expressway. Drivers, please take care.
+230460	The carjacking suspect is a man
+230488	of medium build with a beard.
+2304A0	The carjacking spree is spreading.
+2304C8	Drivers, please stay on your guard.
+2304F0	Police vehicles are also suffering
+230518	more and more damage.
+230530	Accidents are piling up on the Tomei Expressway.
+230560	Drivers, please take care.
+230580	Dense fog has formed in some areas.
+2305A8	Please take care.
+2305B8	Heavy rain is falling in some areas.
+2305E0	Please take care.
+# --- Interchanges (IC = interchange)
+230640	Tokyo IC
+230650	Tokyo-Kawasaki IC
+230668	Yokohama-Aoba IC
+230690	Yokohama-Machida IC
+2306B8	Atsugi IC
+2306C8	Hadano-Nakai IC
+2306F0	Oi-Matsuda IC
+230728	Gotemba IC
+230748	Susono IC
+230758	Numazu IC
+230778	Fuji IC
+2307A8	Shimizu IC
+2307C8	Shizuoka IC
+2307E8	Yaizu IC
+2307F8	Yoshida IC
+230818	Sagara-Makinohara IC
+230830	Kikugawa IC
+230840	Kakegawa IC
+230860	Fukuroi IC
+230870	Iwata IC
+230890	Hamamatsu IC
+2308B0	Hamamatsu-Nishi IC
+2308D0	Mikkabi IC
+2308F0	Toyokawa IC
+230910	Otowa-Gamagori IC
+230938	Okazaki IC
+230958	Toyota IC
+230968	Tomei-Miyoshi IC
+230990	Nagoya IC
+# --- Car breakdowns
+27E380	The brakes won't work!!
+27E3A0	Stuck in reverse gear!!
+27E3C0	The steering's broken!!
+27E3E0	The steering's broken!!
+# --- Stage objectives (311E10 is shown in every stage with one of the others)
+311E10	Protect the cure!
+311E20	Cross the cliffs!
+311E38	Hammer the raging wreckers!
+311E58	Defeat the King of Flames!
+311E70	Hammer the killing machine!
+311E90	Shatter the graceful blade!
+311EB0	Hammer the evil transport!
+311ED0	Stand up to the mad gunfire!
+# --- Debug menu leftovers (not reachable in normal play)
+3120E0	Stage
+3120F0	Human action: O
+312108	BG viewer: X
+312120	Road parts: O
+312130	Road layout: O
+312140	Object layout: X
+312158	Particles: O
+312170	Sound test: O
+312188	Other: ?
+312198	Designer viewer: O
+3121B8	Menus: O
+3121C8	Mode Select
+312280	X next / O next car / Tri back / Sq car back
+313038	Accident!
+3135E8	Demo Play
+3135F8	Press the START button
+# --- Shop (normal font: the shopkeeper's lines)
+314A98	Weapons, armor... I got it all, pal!
+314AC8	Not for free, of course.
+314AF0	I sell parts to soup up your car.
+314B18	Got cash to spare?
+314B40	Crash it enough and it falls apart, slows down.
+314B70	Want it fixed? Depends on your cash.
+314BA0	I can save your progress.
+314BC8	Saving's on the house.
+314C00	Leave whenever you like.
+314C38	I brought your car around for ya.
+314CF0	Gloves, these are.
+314D08	They power up your punches.
+314D30	Shoes, these are.
+314D48	They power up your kicks.
+314D70	Handguns, these are.
+314D88	Easiest weapon to handle.
+314DB8	Shotguns, these are.
+314DD0	Short range, but they cover a wide area.
+314E08	Machine guns, these are.
+314E20	Weak hits, but rapid fire.
+314E50	That's a grenade launcher.
+314E68	Strongest weapon there is.
+314E88	Bulletproof gear, this is.
+314EA0	It cuts the damage you take.
+315088	Made from rare animal hide, these days.
+3150B8	Should boost your bare-hand attack.
+3150F0	Partly made of metal.
+315110	Boosts your bare-hand attack even more.
+315148	Made all of black metal.
+315170	Bare-hand attack to the max.
+3151A0	Light on your feet in these. High-class shoes.
+3151D0	Your kicks hit harder.
+315200	A legendary pair, they say.
+315220	Your kicks'll be the strongest there is.
+315258	Attack power goes way up.
+315288	Attack power to the max.
+3152B0	Handgun ammo.
+3152C8	24 rounds a box.
+3152F0	A basic shotgun.
+315308	Short range, but that much more power.
+315340	A powerful shotgun.
+315370	The strongest shotgun there is.
+3153A0	Shotgun shells.
+3153B8	6 shells a box.
+3153C8	No use without a shotgun.
+315400	A basic machine gun.
+315418	Its strength is high-speed rapid fire.
+315450	A powerful machine gun.
+315478	The strongest machine gun there is.
+3154A8	Machine gun ammo.
+3154C0	50 rounds a box.
+3154D8	No use without a machine gun.
+315510	The only weapon that fires grenades.
+315540	Its firepower is off the charts.
+315570	Grenades.
+315588	10 grenades a box.
+3155A0	No use without a grenade launcher.
+3155E0	Cuts all damage you take by 10%.
+315618	Cuts all damage you take by 20%.
+315650	Cuts all damage you take by 30%.
+315688	You already bought this one.
+3156A8	So you want the %s, huh?
+3156C8	 No
+3156D8	Pleasure doing business!
+3156E8	You're short on cash.
+315700	The weaker %s is yours, on the house.
+3157D8	A missile launcher.
+3157F8	Lets you fire missiles.
+315810	Unlimited ammo.
+315830	A grille guard.
+315848	Protects your car's body.
+315870	A high grille guard.
+315890	Protects your car's body.
+3158A8	Works better than a normal grille guard.
+3158E0	A turbocharger.
+315900	Higher top speed when you use turbo.
+315938	A high turbocharger.
+315958	Even more speed than the turbocharger.
+315998	The %s, huh?
+3159B0	A full fix runs %dG.
+3159D0	Nothing's broken.
+3159E8	I'll fix it... OK?
+315A00	All fixed up.
+# --- Shop menu words and item names (picture font)
+314A60	{PF}Buy Car Parts
+314A70	{PF}Save Data
+314C60	{PF}Gloves
+314C70	{PF}Shoes
+314C80	{PF}Handgun
+314C90	{PF}Shotgun
+314CA0	{PF}Machine Gun
+314CB0	{PF}Grenade
+314EC8	{PF}Leather Gloves
+314ED8	{PF}Metal Gloves
+314EE8	{PF}Black Gloves
+314F10	{PF}Air Mix
+314F20	{PF}MJ
+314F30	{PF}Government
+314F40	{PF}Magnum
+314F50	{PF}Handgun Ammo
+314F70	{PF}Short Barrel
+314F80	{PF}Benelli Shot
+314F90	{PF}Heavy Shot
+314FA0	{PF}Shotgun Shells
+314FC8	{PF}Uzi
+314FD8	{PF}Ingram
+314FE8	{PF}Project 90
+315000	{PF}MG Ammo
+315020	{PF}Grenade Launcher
+315038	{PF}Grenades
+315048	{PF}Flak Jacket
+315058	{PF}Bulletproof Vest
+315068	{PF}Bulletproof Suit
+315748	{PF}Missile Launcher
+315760	{PF}Grille Guard
+315770	{PF}High Grille Guard
+315788	{PF}Turbocharger
+3157A0	{PF}High Turbocharger
+# --- Save warning
+316330	If you already have save data
+316358	for this game and want to continue,
+316380	load that data first
+316398	and then save.
+# --- Pause menu help, items
+31C160	Refills your gauge.
+31C188	Check or change your weapon.
+31C1C0	Check where you are.
+31C1E8	Quit and return to the title.
+31C210	Progress will not be saved.
+31C310	Read error
+# animated dots after "Read error" (drawn at the same place: spaces clear the word)
+31C258	                   .
+31C270	                   ..
+31C288	                   ...
+31C320	Return to the title?
+31C338	 No
+31C348	Small gauge refill.
+31C360	Medium gauge refill.
+31C378	Full gauge refill.
+# item prompt: drawn on the same line as the description above (x 48 vs 56, 1.5x): spaces clear the longest one
+31C3A0	                                     Use it?
+31C3C8	Beretta
+31C3F8	Government
+31C428	Magnum
+31C458	Short Barrel
+31C488	Benelli Shot
+31C4B8	Heavy Shot
+31C4E8	Uzi
+31C508	Ingram
+31C538	Project 90
+31C558	Grenade Launcher
+31C660	%s: %.1f km to go
+31C678	Nagoya: %.1f km to go
+31CAE0	Road Warrior 2050
+# --- Memory card ({MC} would be the game's MEMORY CARD (PS2) logo; plain words are used instead)
+31CDA0	There is no memory card (PS2)\ninserted.\nTo save this game, you need a\nmemory card (PS2) with at least\n%d KB free.\nStart the game anyway?\n\n      O button: Yes\n      X button: Check again
+31CE98	The memory card (PS2) in\nMEMORY CARD slot %d\ndoes not have enough free space.\nTo save this game, you need a\nmemory card (PS2) with at least\n%d KB free.\nStart the game anyway?\n\n      O button: Yes\n      X button: Check again
+31CFC8	The memory cards (PS2) in\nMEMORY CARD slots 1 and 2\ndo not have enough free space.\nTo save this game, you need a\nmemory card (PS2) with at least\n%d KB free.\nStart the game anyway?\n      O button: Yes\n      X button: Check again
+31D118	The data on the memory card (PS2)\nin MEMORY CARD slot %d\nmay be damaged.\nTo save this game, you need a\nmemory card (PS2) with at least\n%d KB free.\nStart the game anyway?\n\n      O button: Yes\n      X button: Check again
+31D250	The data on the memory cards (PS2)\nin MEMORY CARD slots 1 and 2\nmay be damaged.\nTo save this game, you need a\nmemory card (PS2) with at least\n%d KB free.\nStart the game anyway?\n      O button: Yes\n      X button: Check again
+31D3A8	The data on the memory card (PS2)\nin MEMORY CARD slot 1 may be damaged.\nThe memory card (PS2) in\nMEMORY CARD slot 2\ndoes not have enough free space.\nTo save this game, you need a\nmemory card (PS2) with at least\n%d KB free.\nStart the game anyway?\n      O button: Yes\n      X button: Check again
+31D550	The memory card (PS2) in\nMEMORY CARD slot 1\ndoes not have enough free space.\nThe data on the memory card (PS2)\nin MEMORY CARD slot 2 may be damaged.\nTo save this game, you need a\nmemory card (PS2) with at least\n%d KB free.\nStart the game anyway?\n      O button: Yes\n      X button: Check again
+31D6F8	Formatting the memory card (PS2)\nin MEMORY CARD slot %d.\nDo not remove or insert\nthe memory card (PS2).
+31D798	Saving data.\nDo not remove or insert the\nmemory card (PS2) in MEMORY CARD slot %d.
+31D818	Loading data.\nDo not remove or insert the\nmemory card (PS2) in MEMORY CARD slot %d.
+31D898	Load from MEMORY\nCARD slot 1.
+31D8D0	Load from MEMORY\nCARD slot 1-A.
+31D908	Save your data.\nIs that OK?
+31D930	There is already saved data.\nOverwrite it?
+31D970	The data has been saved.
+31D990	The data has been loaded.
+31D9B0	The memory card (PS2) inserted in\nMEMORY CARD slot %d\nhas been formatted.
+31DA28	Saving failed.\nPlease check that the memory card (PS2)\nin MEMORY CARD slot %d\nis inserted correctly.
+31DAB0	Loading failed.\nPlease check that the memory card (PS2)\nin MEMORY CARD slot %d\nis inserted correctly.
+31DB38	Formatting failed.\nPlease check that the memory card (PS2)\nin MEMORY CARD slot %d\nis inserted correctly.
+31DBC8	The memory card (PS2) in\nMEMORY CARD slot %d\nis not formatted.\nFormat it?
+31DC48	The memory card (PS2) in\nMEMORY CARD slot %d\nhas been removed.
+31DCA0	There is no memory card (PS2)\nin MEMORY CARD slot %d.\nTo save this game's data, you need\n%d KB of free space.
+31DD48	The memory card (PS2) in\nMEMORY CARD slot %d\ndoes not have enough free space.\nTo save this game's data, you need\n%d KB of free space.
+31DDF0	The memory card (PS2) in\nMEMORY CARD slot %d\nhas no data for this game.
+31DE60	Stop loading?
+31DE80	Stop saving?
+31DEA8	Loading was cancelled.
+31DEC8	Saving was cancelled.
+31DEE8	If you load, any data you\nhave not saved will be lost.\nLoad anyway?
+31DF38	Save your data. Is that OK?
+31DF60	Please choose a\nMEMORY CARD slot.
+# memory card slot choices (not in the dump: ADDR/SIZE = written in place, SIZE = bytes up to the next data)
+31DF98/64	MEMORY CARD slot 1\nMEMORY CARD slot 2
+31DFD8/168	MEMORY CARD slot 1-A\nMEMORY CARD slot 1-B\nMEMORY CARD slot 1-C\nMEMORY CARD slot 1-D\nMEMORY CARD slot 2
+31E080	Yes\nNo
+31E090	Load your data. Is that OK?
+31E0B8	Checking MEMORY CARD slots\n1 and 2.\nDo not remove or insert\nthe memory card (PS2).
+31E150	Loading failed.\nThe data for this game saved on the\nmemory card (PS2) in MEMORY CARD slot %d\nmay be damaged.
+31E1F0	Saving failed.\nThe data for this game saved on the\nmemory card (PS2) in MEMORY CARD slot %d\nmay be damaged.
+364DE0	Save
+364DE8	Load
+# radio: place + this + message (FUN_001ac500 strcat; not in the dump, 4-byte field): "Tokyo IC: Found him!"
+364E58/4	: 
+# rest stops (radio place list $2309A0; 16-byte fields; romaji as the shop header, GLOSSARY)
+230680/16	Kohoku PA
+2306A8/16	Ebina SA
+2306E0/16	Nakai PA
+230708/16	Ayuzawa PA
+230718/16	Ashigara SA
+230738/16	Komakado PA
+230768/16	Ashitaka PA
+230788/16	Fujikawa SA
+230798/16	Yui PA
+2307B8/16	Nihondaira PA
+2307D8/16	Nihonzaka PA
+230808/16	Makinohara SA
+230850/16	Ogasa PA
+230880/16	Enshu-Toyoda PA
+2308A0/16	Mikatahara PA
+2308C0/16	Hamanako SA
+2308E0/16	Shinshiro PA
+230900/16	Akatsuka PA
+230928/16	Miai PA
+230948/16	Kamigo SA
+230980/16	Togo PA
+# radio message (list $22FEE8)
+364E60/8	In combat!
+# section goals for "%s: %.1f km to go" (pointer list $31C640)
+365A20/8	Ebina
+365A28/8	Ashigara
+365A30/8	Fujikawa
+365A38/8	Makinohara
+365A40/8	Hamanako
+365A48/8	Kamigo
+365A50/8	Nagoya
+# shop picture-font words not in the dump (menu: 装備品購入 / 車修理 / 終了; heading 防弾装備品)
+314A50/16	{PF}Buy Gear
+314CC0/16	{PF}Body Armor
+365118/8	{PF}Car Repair
+365120/8	{PF}Exit
+# item prompt answer (pairs with 31C338 " No"; not in the dump)
+365A10/8	 Yes
+
+# pause menu: "back to the game" and the weapon screen attack line (missed by the dump: after binary data)
+31C138/24	Back to the game.
+31C3D8/16	Attack: 120
+31C408/16	Attack: 300
+31C438/16	Attack: 600
+31C468/16	Attack: 700
+31C498/16	Attack: 1000
+31C4C8/16	Attack: 1500
+31C518/16	Attack: 200
+31C570/16	Attack: 2500
+31C590/16	Attack: %d

@@ -1,0 +1,14 @@
+# Boss taunt subtitles (tools/bosssubs.py). boss, clip (= BOSS0n sample + 1), Japanese (heard), English.
+# Only words: laughs, grunts and screams get no subtitle.
+1	5	焼け焦げろ！	Burn to a crisp!
+1	6	燃えろ！	Burn!
+1	7	覚えてろ！	You'll pay for this!
+2	6	馬鹿にするんじゃないよ！	Don't you dare mock me!
+2	7	これで終わりさ！	This is the end for you!
+2	8	覚えてなさい！	You'll regret this!
+3	1	死ね！	Die!
+3	5	くたばれー！	Drop dead!
+3	6	とどめだ！ (or 終わりです！: unclear)	You're finished!
+# Hero voice lines in the effects bank (COMSE samples 054 and 064): "hero", sound number, Japanese, English.
+hero	0x14600	食らえ！	Take this!
+hero	0x15000	くっ、くそ、ここまでか…	Damn... Is this the end?
