@@ -15,6 +15,12 @@
   the Redump .bin: "Patch successfully applied!", result identical to the release disc (CRC32 8EA2B619, MD5
   352bef2a23c89e823f24051b5934cdcb). Learned: its "Notice" box is a child of the main window, which
   deltapatcher_test.ps1 does not look for (it waits out its timeout): read the copy's checksum instead.
+- **Published** (user: "push"): github.com/shadwolf-labs/roadwarrior2050-ps2-en, branch main; release v1.0 with
+  Road.Warrior.2050.English.v1.0.xdelta + README.txt, both downloaded back: identical. No personal paths or
+  email in any commit (checked before the push).
+
+**Next** (only if the user wants a 1.1): the hero-line and "Start!" triggers never seen in play (game over /
+on-foot fights), Game Exit confirmation seen only measured; reports from Issues.
 
 ## 2026-12-12 - project set up, disc surveyed
 
