@@ -53,3 +53,12 @@ Cosmowarrior Zero) carry over unless listed here. Each says how to reverse it.
    COMSE_087 スタート! is the English word "Start!" (and possibly misheard): no subtitle. If a hero line plays
    outside a stage (e.g. on a game-over screen) it will not show, since the draw rides on the stage's radio draw.
    Reverse: delete the hero rows in script/en/bosssubs.tsv.
+17. (2026-12-14) **Full-width letters drawn as proportional English** by the text drawer (the shop's item names
+   are full-width for its picture font and reach the shopkeeper's lines through %s). Applies everywhere: no
+   Japanese text needs full-width Latin. Reverse: drop FW/MPAIR from tools/textpatch.py.
+18. (2026-12-14) **Old spots of moved lines reused** for other moved lines (only when all references were
+   repointed and nothing points inside). An unused-looking 8 KB function at 1C80A0 was not used (bad code
+   inside, branched into). Reverse: remove the reuse block in tools/progtext.py apply().
+19. (2026-12-14) **Memory-card save title "Road Warrior" / "2050"** in full-width letters on two lines (the PS2
+   browser needs Shift-JIS; 16 characters on one line would be very wide). Reverse: script/en/program.tsv
+   31CAE0 and CODE in tools/progtext.py.

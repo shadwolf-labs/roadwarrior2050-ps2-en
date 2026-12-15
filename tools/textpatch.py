@@ -8,6 +8,8 @@ with FUN_001b1cd8 (to clear the canvas right of short lines). See NOTES.md "Text
 RAST replaces FUN_001b1f38 in its own space (1,504 bytes); the other two copies jump to it:
   - Shift-JIS pair 0x8140-0x98FF: the game's glyph, 20 px, exactly as before.
   - 0x0A: new line (+20 px).
+  - full-width ASCII pairs (0-9, A-Z, a-z, the space and punctuation: the shop's item names, which its
+    picture font needs full-width, also reach dialogue through "%s") are drawn as the ASCII letter below.
   - any other byte: ASCII 0x20-0x7E from our letters in font cells CELL0.. (tools/enfont.py), advance from
     WIDTHS (even, so whole bytes are copied); other bytes are drawn as a space. Only advance/2 bytes per row are
     written, so a letter never spills past its own width.
@@ -31,11 +33,14 @@ OUTLINE_AT = 0x1B2518     # FUN_001b2518
 SPARE_AT = 0x1B2708       # FUN_001b2708 (no caller)
 MEASURE_BRANCH = 0x1B1D30  # bnel a1, v0(=10), $1B1D58 ; addiu a2, a2, 20
 MEASURE_NEXT = 0x1B1D58    # addiu a0, a0, 1
+MEASURE_PAIR = 0x1B1D24    # addiu a0, a0, 2 ; b $1B1D5C ; addiu a2, a2, 20 (a pair: +20)
+MEASURE_PAIR_NEXT = 0x1B1D5C
 
 SRC = """
 RAST:                       # a0 text, a1 canvas, a2 rect {x0, y0, out max x, out max y + 20}
     addiu sp, sp, -16
     sd s0, 0(sp)
+    sd ra, 8(sp)
     lw t0, 0(a2)
     lw t1, 4(a2)
     move t2, t0             # x
@@ -56,6 +61,9 @@ loop:
     sltiu t9, t8, 0x17C0
     beq t9, zero, single
     nop
+    jal FW                  # full-width ASCII (the shop's item names) -> our proportional letter
+    move t9, t7
+    bne v0, zero, ascii
     addiu a0, a0, 2
     li t9, 0x8740
     sltu t9, t7, t9
@@ -134,8 +142,64 @@ done:
     addiu t3, t3, 20
     sw t3, 12(a2)
     ld s0, 0(sp)
+    ld ra, 8(sp)
     jr ra
     addiu sp, sp, 16
+
+FW:                         # t9 = Shift-JIS pair -> v0 = its ASCII character, 0 if none (uses at)
+    li at, 0x824F
+    subu v0, t9, at
+    sltiu at, v0, 10
+    bne at, zero, fwadd
+    addiu at, zero, 0x30    # 0-9
+    li at, 0x8260
+    subu v0, t9, at
+    sltiu at, v0, 26
+    bne at, zero, fwadd
+    addiu at, zero, 0x41    # A-Z
+    li at, 0x8281
+    subu v0, t9, at
+    sltiu at, v0, 26
+    bne at, zero, fwadd
+    addiu at, zero, 0x61    # a-z
+    la v0, FWTAB
+fwloop:
+    lhu at, 0(v0)
+    beq at, zero, fwnone
+    nop
+    beq at, t9, fwhit
+    nop
+    b fwloop
+    addiu v0, v0, 4
+fwhit:
+    jr ra
+    lhu v0, 2(v0)
+fwnone:
+    jr ra
+    move v0, zero
+fwadd:
+    jr ra
+    addu v0, v0, at
+
+MPAIR:                      # FUN_001b1cd8, a Shift-JIS pair (a1 = first byte): +20, or a letter's width
+    move v1, ra
+    lbu v0, 1(a0)
+    sll t9, a1, 8
+    jal FW
+    or t9, t9, v0
+    move ra, v1
+    addiu a0, a0, 2
+    beq v0, zero, mwide
+    addiu a2, a2, 20
+    addiu a2, a2, -20
+    addiu v0, v0, -0x20
+    la v1, WIDTHS
+    addu v1, v1, v0
+    lbu v0, 0(v1)
+    addu a2, a2, v0
+mwide:
+    j MEASURE_PAIR_NEXT
+    nop
 
 MSTUB:                      # FUN_001b1cd8: a1 = this byte, a2 = line width so far
     addiu v0, a1, -0x20
@@ -151,15 +215,28 @@ minrange:
     j MEASURE_NEXT
     nop
 
-WIDTHS:
 """
+FW_PUNCT = " -.!?"  # what the shop names use (space only) and a few spares
+
+
+def fwtab():
+    """(Shift-JIS pair, ASCII) for the full-width space and punctuation; 0-ended."""
+    out = []
+    for c in FW_PUNCT:
+        try:
+            b = ("\u3000" if c == " " else chr(ord(c) + 0xFEE0)).encode("cp932")
+        except UnicodeEncodeError:
+            continue
+        out.append("    .half 0x%04X, 0x%02X" % (b[0] << 8 | b[1], ord(c)))
+    return "FWTAB:\n" + "\n".join(out) + "\n    .half 0, 0\nWIDTHS:\n"
 
 
 def build_code():
     _, widths = enfont.build()
-    src = SRC + "    .byte " + ", ".join(str(b) for b in widths) + "\n"
+    src = SRC + fwtab() + "    .byte " + ", ".join(str(b) for b in widths) + "\n"
     code, labels = assemble(src, origin=RAST_AT, ee=True,
-                            extern={"CELL0": enfont.CELL0, "MEASURE_NEXT": MEASURE_NEXT})
+                            extern={"CELL0": enfont.CELL0, "MEASURE_NEXT": MEASURE_NEXT,
+                                    "MEASURE_PAIR_NEXT": MEASURE_PAIR_NEXT})
     if RAST_AT + len(code) > RAST_END:
         raise SystemExit("rasterizer too big: %d bytes" % len(code))
     return code, labels
@@ -180,6 +257,10 @@ def patch(prog):
     if old != 0x54A20009:
         raise SystemExit("unexpected instruction at the measure branch: %08X" % old)
     p[MEASURE_BRANCH - BASE:MEASURE_BRANCH - BASE + 8] = br
+    if prog[MEASURE_PAIR - BASE:MEASURE_PAIR - BASE + 8] != bytes.fromhex("020084240c000010"):
+        raise SystemExit("unexpected instructions at the measure pair branch")
+    jp, _ = assemble("j MPAIR\nnop\n", origin=MEASURE_PAIR, ee=True, extern={"MPAIR": labels["MPAIR"]})
+    p[MEASURE_PAIR - BASE:MEASURE_PAIR - BASE + 8] = jp
     return bytes(p)
 
 

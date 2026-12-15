@@ -299,7 +299,8 @@
 31C558	Grenade Launcher
 31C660	%s: %.1f km to go
 31C678	Nagoya: %.1f km to go
-31CAE0	Road Warrior 2050
+# memory-card save title (PS2 browser: full-width; tools/progtext.py CODE puts "2050" on line 2)
+31CAE0	{PF}Road Warrior2050
 # --- Memory card ({MC} would be the game's MEMORY CARD (PS2) logo; plain words are used instead)
 31CDA0	There is no memory card (PS2)\ninserted.\nTo save this game, you need a\nmemory card (PS2) with at least\n%d KB free.\nStart the game anyway?\n\n      O button: Yes\n      X button: Check again
 31CE98	The memory card (PS2) in\nMEMORY CARD slot %d\ndoes not have enough free space.\nTo save this game, you need a\nmemory card (PS2) with at least\n%d KB free.\nStart the game anyway?\n\n      O button: Yes\n      X button: Check again
@@ -384,6 +385,8 @@
 365120/8	{PF}Exit
 # item prompt answer (pairs with 31C338 " No"; not in the dump)
 365A10/8	 Yes
+# shop yes/no answer (pairs with 3156C8 " No"; not in the dump)
+365148/8	 Yes
 
 # pause menu: "back to the game" and the weapon screen attack line (missed by the dump: after binary data)
 31C138/24	Back to the game.

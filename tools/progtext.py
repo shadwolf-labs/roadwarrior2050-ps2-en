@@ -14,6 +14,7 @@ A fixed-size field (a record in an array, not in the dump) is written ADDR/SIZE 
 "31DF98/34": always in place, must fit SIZE bytes with its 0, and the original there must be Japanese text.
 
   python -X utf8 tools/progtext.py      (check: lists what fits where)"""
+import bisect
 import os
 import re
 import struct
@@ -109,8 +110,42 @@ def repoint_code(p, lui_at, old, new):
     return False
 
 
+# Instruction words changed with the text: (RAM, original, new).
+CODE = [
+    # memory-card save title (icon.sys, shown by the PS2's own browser, which needs full-width Shift-JIS):
+    # second line starts at byte 0x18 ("Road Warrior" / "2050") instead of 0x16 (the Japanese, one line)
+    (0x1AFFDC, 0x24060016, 0x24060018),
+]
+
+
+def references(prog):
+    """{address: how many references} in the program: aligned 32-bit words, and lui + addiu/ori pairs."""
+    words = struct.unpack_from("<%dI" % (len(prog) // 4), prog)
+    refs = {}
+    for w in words:
+        refs[w] = refs.get(w, 0) + 1
+    for i, w in enumerate(words):
+        if w >> 26 != 0x0F:
+            continue
+        rt, hi = (w >> 16) & 31, w & 0xFFFF
+        for w2 in words[i + 1:i + 17]:
+            if w2 >> 26 in (0x09, 0x0D) and (w2 >> 21) & 31 == rt:
+                lo = w2 & 0xFFFF
+                if w2 >> 26 == 0x09 and lo & 0x8000:
+                    lo -= 0x10000
+                a = ((hi << 16) + lo) & 0xFFFFFFFF
+                refs[a] = refs.get(a, 0) + 1
+    return refs
+
+
 def apply(prog, log=None):
     p = bytearray(prog)
+    for at, old, new in CODE:
+        if struct.unpack_from("<I", p, at - BASE)[0] != old:
+            raise SystemExit("progtext: unexpected instruction at %06X" % at)
+        struct.pack_into("<I", p, at - BASE, new)
+    refs = references(prog)
+    reffed = sorted(refs)
     dump = load_dump()
     free = [list(x) for x in pools()]
     starts = set(dump)
@@ -120,13 +155,16 @@ def apply(prog, log=None):
     script, fixed = [], []
     for row in load_script():
         (fixed if len(row) == 4 else script).append(row)
+    spare = {}   # string -> where its spare bytes (handed out to moved strings) begin: never blanked
     for addr, b, n in script:  # spare bytes after shorter English, before anything is moved
         if addr in dump and len(b) + 1 <= dump[addr]["room"]:
             s0 = (addr + len(b) + 1 + 3) & ~3
             if addr + dump[addr]["room"] - s0 >= 8:
                 free.append([s0, addr + dump[addr]["room"]])
+                spare[addr] = s0
     free.sort(key=lambda f: f[1] - f[0])
     moved = 0
+    placed = []   # (address, bytes, script line) of every moved string: checked at the end
     for addr, b, n, size in fixed:
         o = addr - BASE
         old = bytes(p[o:o + size]).split(b"\0")[0]
@@ -150,6 +188,7 @@ def apply(prog, log=None):
         new = blk[0]
         blk[0] = (blk[0] + need + 3) & ~3
         p[new - BASE:new - BASE + need] = b + b"\0"
+        placed.append((new, b, n))
         for ptr in ptrs:
             struct.pack_into("<I", p, ptr - BASE, new)
         if log:
@@ -167,7 +206,8 @@ def apply(prog, log=None):
         need = len(b) + 1
         if need <= d["room"]:
             o = addr - BASE
-            p[o:o + d["room"]] = b + b"\0" * (d["room"] - len(b))
+            end = spare.get(addr, addr + d["room"]) - addr   # stop before the spare bytes (moved strings live there)
+            p[o:o + end] = b + b"\0" * (end - len(b))
             continue
         if not d["ptrs"] and not d["code"]:
             raise SystemExit("program.tsv line %d: %06X too long (%d > %d) and no reference to move it"
@@ -178,6 +218,7 @@ def apply(prog, log=None):
         new = blk[0]
         blk[0] = (blk[0] + need + 3) & ~3
         p[new - BASE:new - BASE + need] = b + b"\0"
+        placed.append((new, b, n))
         for ptr in d["ptrs"]:
             struct.pack_into("<I", p, ptr - BASE, new)
         for lui in d["code"]:
@@ -186,6 +227,18 @@ def apply(prog, log=None):
         moved += 1
         if log:
             log("moved %06X -> %06X (%d bytes)" % (addr, new, need))
+        # its old place is free for later strings if every reference to it was repointed and nothing
+        # points inside it (a shared tail of the string)
+        if refs.get(addr, 0) == len(d["ptrs"]) + len(d["code"]):
+            lo = bisect.bisect_right(reffed, addr)
+            if lo == len(reffed) or reffed[lo] >= addr + d["room"]:
+                s0 = (addr + 3) & ~3
+                if addr + d["room"] - s0 >= 8:
+                    free.append([s0, addr + d["room"]])
+                    free.sort(key=lambda f: f[1] - f[0])
+    for new, b, n in placed:   # nothing written later may have overwritten a moved string
+        if p[new - BASE:new - BASE + len(b) + 1] != b + b"\0":
+            raise SystemExit("program.tsv line %d: moved string at %06X was overwritten" % (n, new))
     if log:
         log("strings moved: %d; free left: %s" % (moved, [(hex(a), b - a) for a, b in free]))
     return bytes(p)

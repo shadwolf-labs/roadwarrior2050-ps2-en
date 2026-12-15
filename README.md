@@ -6,7 +6,7 @@ D3 Publisher 2006, SLPS-20481) for the Sony PlayStation 2, by **shadwolf-labs**.
 shooting game: Genshiro Okawara races back down the ruined Tomei Expressway from Tokyo to Nagoya with the
 cure for the woman he loves, and four hours on the clock.
 
-**Current version: 1.0** (12 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.1** (14 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -37,7 +37,7 @@ The patch applies to the Redump image of the game (a CD image, `.bin` + `.cue`):
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Simple 2000 Series Vol. 112 - The Tousou Highway 2 - Road Warrior 2050 (Japan).bin` | `Road.Warrior.2050.English.v1.0.xdelta` |
+| `Simple 2000 Series Vol. 112 - The Tousou Highway 2 - Road Warrior 2050 (Japan).bin` | `Road.Warrior.2050.English.v1.1.xdelta` |
 
 Apply it to the `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta
 patcher, and keep the `.cue` that came with it (if you rename the `.bin`, change the file name inside the `.cue`
@@ -53,15 +53,15 @@ After patching (same size):
 
 | CRC32 | MD5 | SHA-1 |
 |---|---|---|
-| 8EA2B619 | 352bef2a23c89e823f24051b5934cdcb | 96c12b305403303e8f25b0a898b0ed141e33fce9 |
+| E8C6BABC | 2b8c1e0cb3efe2cde9d88a7882dfb53f | 459108e07e7c129c51fc4005b78d4b1954fde7d0 |
 
 The patched game is meant to run on a real PlayStation 2 (burned CD or the usual loaders); it was tested in
 PCSX2. Only the contents of the game's files change: the disc layout and size stay those of the original.
 
 ## Known limitations
 
-- Some lines were checked only in parts of the game an automated test could reach; the rest stops, the boss
-  fights and the game-over screen were checked in previews and by forcing the text on screen.
+- Some lines were checked only in parts of the game an automated test could reach; the boss fights and the
+  game-over screen were checked in previews and by forcing the text on screen.
 - If the hero's "Is this the end?" line plays outside a stage, its subtitle is not shown.
 
 Reports are welcome in [Issues](../../issues).
@@ -72,7 +72,7 @@ The tools in [`tools/`](tools/) rebuild the translation from your own copy of th
 numpy). No game data is included in this repository. Put the Redump `.bin` in the project folder under the name
 given in [`tools/game.py`](tools/game.py) and extract the disc into `work/disc` as described in
 [`NOTES.md`](NOTES.md); `python -X utf8 tools/build.py` builds `test_j.bin`, and
-`python -X utf8 tools/release.py v1.0` makes the patch in `work/release/`.
+`python -X utf8 tools/release.py v1.1` makes the patch in `work/release/`.
 
 ## Credits
 
@@ -84,4 +84,8 @@ not affiliated with the rights holders. Please own the original game.
 
 ## Version history
 
+- **1.1** (2026-12-14): 52 lines that showed up blank in 1.0 are back (police and gang radio chatter, radio
+  news, stage goals, shopkeeper lines, the shop menu's Buy Gear / Car Repair / Exit, map place names, "In
+  combat!"); item names in the shopkeeper's lines no longer spaced out; the shop's "Yes" translated; the save
+  shows as "Road Warrior 2050" in the PS2's memory card browser.
 - **1.0** (2026-12-12): first release.

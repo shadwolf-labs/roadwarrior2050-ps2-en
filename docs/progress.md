@@ -1,6 +1,43 @@
 # Progress (Road Warrior 2050)
 
 
+## 2026-12-14 - shop menu words missing (user report after v1.0)
+**Finished**
+- User: only 2 of the 5 shop categories had names. Cause in tools/progtext.py: moved strings were put into
+  the spare bytes after shorter English lines, then those lines were written with their whole old space
+  blanked, erasing the moved strings. 9 were blank: shop Buy Gear / Car Repair / Exit, heading Body Armor,
+  map goals Ashigara / Fujikawa / Makinohara / Hamanako, radio "In combat!". Fixed (blank only up to the
+  spare part); all 347 references + 88 moved strings checked intact; new test_j.bin built, boots, and the
+  nine strings read back from the running game's memory (PINE).
+- Wider check: the released v1.0 disc really has 52 blank lines (29 radio chatter, 4 radio news,
+  Hamamatsu-Nishi IC, 3 stage goals, 5 shopkeeper lines + the 9 above); the fixed build has 0 (all 371
+  checked in the finished program, after the picture/subtitle patches).
+
+- Shop screenshot fixes: full-width letters (shop item names reaching dialogue via %s) now drawn
+  proportionally by the text drawer + measurer (checked in game, captures/t40); shop "Yes" (365148)
+  translated. The larger drawer took pool space, so tools/progtext.py now reuses a moved line's old spot when
+  every reference to it was repointed and nothing points inside it. 372 strings checked intact.
+- Font survey (user: "other areas with a different font?"): the main font F20_4 is read only by the three
+  text rasterizers (all now ours); the shop picture font (FUN_0014cf98) is called only by the shop, and every
+  list it draws holds {PF} lines (checked table by table); no other font file is loaded; picture text was
+  all redrawn earlier. One more found: the **memory-card save title** (icon.sys, drawn by the PS2's own
+  browser font) was plain ASCII "Road Warrior 2050"; now full-width, two lines "Road Warrior" / "2050"
+  (line-break byte 0x16 -> 0x18 at 1AFFDC, progtext CODE). Checked: saved from the title menu to the
+  project's card (formatted it), header read back, and the PS2 browser (BIOS boot) shows it (captures/t42).
+
+**Learned**
+- review.py start leaves the user's settings (sound, controller) in the private PCSX2 until `review.py stop`:
+  run stop before any automated run.
+- The private BIOS is European (German menus): Cross confirms in its browser.
+- Check moved strings after the whole text pass, not only when placing them (an in-place write later in the
+  same pass can erase them).
+
+- **v1.1 released** (user: "go ahead and push v1.1"): Road.Warrior.2050.English.v1.1.xdelta (2.47 MB), patched
+  image CRC32 E8C6BABC, MD5 2b8c1e0cb3efe2cde9d88a7882dfb53f, byte-identical to the checked test_j.bin;
+  README version 1.1 + history; GitHub release v1.1 with the patch + README.txt.
+
+**Next** (only if the user wants more): reports from Issues; boss fights / game-over lines still only forced.
+
 ## 2026-12-12 (night) - review 1 and release v1.0
 **Finished**
 - tools/review.py: opens the test disc for the user on the normal desktop (private PCSX2 copy) with a game

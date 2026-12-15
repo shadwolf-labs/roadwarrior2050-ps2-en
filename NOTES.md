@@ -110,6 +110,15 @@ run.py) and methods do. Everything here checked on the disc or in PCSX2 unless m
 - Speech recognition (Whisper medium, CPU: the graphics card gave CUBLAS_STATUS_NOT_SUPPORTED):
   work/audio/asr_medium/*.txt.
 
+## Fonts used for text (survey 2026-12-14)
+- F20_4.BIN: read only by FUN_001b1f38 / FUN_001b2518 / FUN_001b2708 (all now RAST, tools/textpatch.py; RAST
+  also draws full-width ASCII pairs as proportional letters, and FUN_001b1cd8 measures them the same way).
+- SHOP.CAT #7 picture font: FUN_0014cf98, called only from the shop (menu list $314A80, gear/part name lists);
+  strings must be full-width ({PF}).
+- PS2 browser: the save title (icon.sys +0xC0) is copied from $31CAE0 by FUN_001b0068 (break offset = a2,
+  li at $1AFFDC); must be full-width Shift-JIS.
+- Everything else with words is a picture (.TI), redrawn with tools/pictures.py.
+
 ## Voices and boss subtitles (2026-12-12)
 - Play a sound: FUN_00103548(code), code = bank << 16 | clip << 8 (| program). Banks: 1 = COMSE effects,
   2 = MUSEN radio, 3 = the stage's or boss's voice bank. TSNDDRVC.IRX holds the bank file names (comse, musen,
